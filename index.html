@@ -17,6 +17,7 @@
       --accent: #38bdf8;
       --accent-purple: #818cf8;
       --accent-crimson: #ef4444;
+      --accent-green: #22c55e;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -58,8 +59,8 @@
     /* Interactive Cursor Spotlight */
     .cursor-glow {
       position: fixed;
-      width: 520px;
-      height: 520px;
+      width: 540px;
+      height: 540px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(56, 189, 248, 0.11) 0%, rgba(129, 140, 248, 0.05) 40%, transparent 70%);
       pointer-events: none;
@@ -182,7 +183,7 @@
       position: relative;
       z-index: 1;
       max-width: 1100px;
-      margin: 5rem auto 4rem;
+      margin: 4.8rem auto 3rem;
       padding: 0 8%;
       text-align: center;
     }
@@ -300,43 +301,135 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Infinite Dual-Layer Marquee */
-    .marquee {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: rgba(15, 18, 27, 0.55);
-      backdrop-filter: blur(8px);
-      padding: 1.05rem 0;
-      overflow: hidden;
-      white-space: nowrap;
-      margin: 3.5rem 0;
+    /* Interactive Studio HUD Console (Replaces Sliding Marquee) */
+    .studio-hud-wrap {
+      max-width: 920px;
+      margin: 2.5rem auto 4rem;
+      padding: 0 8%;
       position: relative;
       z-index: 1;
+      animation: fadeUp 1.3s ease forwards;
     }
 
-    .marquee-track {
-      display: inline-block;
-      animation: marqueeSlide 26s linear infinite;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+    .studio-hud {
+      background: rgba(12, 15, 24, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px;
+      padding: 1.2rem 1.6rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
-    .marquee:hover .marquee-track {
-      animation-play-state: paused;
+    .hud-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
-    .marquee-track span {
-      margin: 0 1.4rem;
+    .hud-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #eab308; }
+    .dot-green { background: #22c55e; }
+
+    .rec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #f87171;
+      font-weight: 600;
+    }
+
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      background: #ef4444;
+      border-radius: 50%;
+      animation: blinkRec 1.2s infinite;
+    }
+
+    @keyframes blinkRec {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .hud-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .typewriter-box {
+      font-size: clamp(0.92rem, 2vw, 1.08rem);
+      color: var(--text);
+      min-height: 1.6em;
+      display: flex;
+      align-items: center;
+    }
+
+    .prompt-prefix {
       color: var(--accent);
+      margin-right: 0.6rem;
+      font-weight: 600;
     }
 
-    @keyframes marqueeSlide {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    .cursor-bar {
+      display: inline-block;
+      width: 8px;
+      height: 1.15em;
+      background: var(--accent);
+      margin-left: 4px;
+      animation: cursorBlink 0.85s infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Audio Equalizer Visualizer */
+    .equalizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 22px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      background: linear-gradient(to top, var(--accent), var(--accent-purple));
+      border-radius: 2px;
+      animation: eqDance 0.9s ease-in-out infinite alternate;
+    }
+
+    .eq-bar:nth-child(1) { height: 8px; animation-delay: 0.1s; }
+    .eq-bar:nth-child(2) { height: 18px; animation-delay: 0.3s; }
+    .eq-bar:nth-child(3) { height: 12px; animation-delay: 0.5s; }
+    .eq-bar:nth-child(4) { height: 22px; animation-delay: 0.2s; }
+    .eq-bar:nth-child(5) { height: 10px; animation-delay: 0.4s; }
+
+    @keyframes eqDance {
+      0% { transform: scaleY(0.35); }
+      100% { transform: scaleY(1); }
     }
 
     /* Animated Metrics Strip */
@@ -368,7 +461,7 @@
 
     .stat-num {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -521,6 +614,47 @@
       font-size: 0.94rem;
     }
 
+    /* Interactive Creative Process Workflow (New Addition) */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.6rem;
+      position: relative;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .step-card:hover {
+      border-color: var(--accent-purple);
+      transform: translateY(-4px);
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .step-card h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.12rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
     /* Profile & Direct Contact Layout */
     .contact-wrapper {
       display: grid;
@@ -660,8 +794,8 @@
     <a href="#" class="logo">KARTIK<span>.</span>CHAUDHARY</a>
     <nav>
       <a href="#work">Featured Work</a>
+      <a href="#process">Workflow</a>
       <a href="#skills">Tech & Academics</a>
-      <a href="#about">Profile</a>
       <a href="#contact" class="nav-cta">Hire / Contact</a>
     </nav>
   </header>
@@ -685,31 +819,54 @@
       </div>
     </div>
 
-    <!-- Infinite Ticker -->
-    <div class="marquee">
-      <div class="marquee-track">
-        Kartik Chaudhary <span>✦</span> 70K+ Viral Stranger Things Edit <span>✦</span> Cinematography & Camera Ops <span>✦</span> Official Music Video Concepts <span>✦</span> Coding & Ethical Hacking <span>✦</span> Academic Excellence <span>✦</span> Kapilvastu, Nepal <span>✦</span>
-        Kartik Chaudhary <span>✦</span> 70K+ Viral Stranger Things Edit <span>✦</span> Cinematography & Camera Ops <span>✦</span> Official Music Video Concepts <span>✦</span> Coding & Ethical Hacking <span>✦</span> Academic Excellence <span>✦</span> Kapilvastu, Nepal <span>✦</span>
+    <!-- Interactive Studio & Terminal Typewriter Console -->
+    <div class="studio-hud-wrap">
+      <div class="studio-hud">
+        <div class="hud-top">
+          <div class="hud-dots">
+            <span class="dot-red"></span>
+            <span class="dot-yellow"></span>
+            <span class="dot-green"></span>
+            <span style="margin-left: 8px;">kartik_studio_os // v2.6</span>
+          </div>
+          <div class="rec-badge">
+            <span class="rec-dot"></span> REC • 4K 60FPS
+          </div>
+        </div>
+        <div class="hud-display">
+          <div class="typewriter-box">
+            <span class="prompt-prefix">&gt;_</span>
+            <span id="typewriterText"></span>
+            <span class="cursor-bar"></span>
+          </div>
+          <div class="equalizer" title="Audio & Rhythm Synced">
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Animated Counters -->
+    <!-- Animated Counters (Updated to 2 Lakh+ Total Views) -->
     <div class="stats reveal">
+      <div class="stat-card">
+        <div class="stat-num"><span class="counter" data-target="2">0</span> Lakh<span>+</span></div>
+        <div class="stat-label">Total Organic Views Across Channels</div>
+      </div>
       <div class="stat-card">
         <div class="stat-num"><span class="counter" data-target="70">0</span>K<span>+</span></div>
         <div class="stat-label">Views on Viral Stranger Things Edit</div>
       </div>
       <div class="stat-card">
         <div class="stat-num"><span class="counter" data-target="15">0</span></div>
-        <div class="stat-label">Years Old • Young Creator & Coder</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">Multi<span>-</span>Ch</div>
-        <div class="stat-label">YouTube & Content Channels</div>
+        <div class="stat-label">Years Old • Creator & Future Engineer</div>
       </div>
       <div class="stat-card">
         <div class="stat-num">CS / Mech</div>
-        <div class="stat-label">Future Engineering Track</div>
+        <div class="stat-label">Engineering & Academic Track</div>
       </div>
     </div>
 
@@ -721,10 +878,10 @@
       </div>
 
       <div class="spotlight">
-        <span class="viral-badge">🔥 Viral Achievement • 70,000+ Views</span>
+        <span class="viral-badge">🔥 Viral Highlight • 70,000+ Single-Video Views</span>
         <h3>Stranger Things — Narrative & Thriller Edit</h3>
         <p>
-          Created on my dedicated editing channel, this project broke past 70K+ views by putting emotional storytelling and suspense at the center of every cut. Rather than relying on random effects, I focused on pacing, tension-building audio design, and narrative flow that hooked viewers from the first second.
+          Part of my 2 Lakh+ total channel views, this edit on my dedicated editing channel broke past 70K+ views by putting emotional storytelling and suspense at the center of every cut. Rather than relying on random transitions, I focused on pacing, tension-building sound design, and narrative flow that hooked viewers from the first second.
         </p>
         <div class="chip-row">
           <span class="chip">Storytelling Pacing</span>
@@ -751,10 +908,41 @@
         </div>
         <div class="bento-card tilt-card">
           <div class="icon-box">📺</div>
-          <h3>Multi-Channel Creator</h3>
+          <h3>Multi-Channel Creator (2 Lakh+ Views)</h3>
           <p>
-            Managing and growing multiple content channels from the ground up—experimenting with hooks, storytelling formats, and editing workflows.
+            Managing and growing multiple content channels past 200,000+ combined views from the ground up—mastering hooks, storytelling formats, and editing workflows.
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creative Direction & Editing Process -->
+    <section id="process" class="reveal">
+      <div class="section-header">
+        <span class="section-tag">Behind The Lens</span>
+        <h2>How I Craft Every Story</h2>
+      </div>
+
+      <div class="process-grid">
+        <div class="step-card">
+          <span class="step-num">01 // CONCEPT</span>
+          <h4>Story & Thriller Hook</h4>
+          <p>Designing the emotional arc, suspense twists, and visual rhythm before touching the timeline.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">02 // CAPTURE</span>
+          <h4>Framing & Camera Ops</h4>
+          <p>Selecting dynamic angles, natural lighting, and smooth camera motion that elevate every scene.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">03 // EDIT & AUDIO</span>
+          <h4>Precision Pacing & SFX</h4>
+          <p>Syncing cuts to music beats with layered ambient sound design that keeps viewers locked in.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">04 // GRADE</span>
+          <h4>Cinematic Color & Polish</h4>
+          <p>Applying rich film tones, contrast, and final visual polish so every frame feels theatrical.</p>
         </div>
       </div>
     </section>
@@ -882,20 +1070,57 @@
       cursorGlow.style.top = e.clientY + 'px';
     });
 
-    // 3. Scroll Reveal Observer + Animated Number Counters
+    // 3. Interactive Typewriter Console Animation (Replaces Marquee)
+    const phrases = [
+      "Directing thriller-style music video concepts...",
+      "2 Lakh+ organic views across multi-channel edits...",
+      "70K+ viral Stranger Things storytelling showcase...",
+      "Operating cameras, framing & cinematic color grading...",
+      "Learning coding, ethical hacking & future CS / Mech..."
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typeEl = document.getElementById('typewriterText');
+
+    function typeLoop() {
+      const currentPhrase = phrases[phraseIndex];
+      if (isDeleting) {
+        typeEl.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typeEl.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 28 : 52;
+
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        speed = 1900; // pause at full sentence
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        speed = 400;
+      }
+
+      setTimeout(typeLoop, speed);
+    }
+    typeLoop();
+
+    // 4. Scroll Reveal Observer + Animated Number Counters
     let countersStarted = false;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
 
-          // Trigger number count-up when stats section appears
           if (entry.target.classList.contains('stats') && !countersStarted) {
             countersStarted = true;
             document.querySelectorAll('.counter').forEach((counter) => {
               const target = +counter.getAttribute('data-target');
               let current = 0;
-              const step = Math.max(1, Math.ceil(target / 35));
+              const step = Math.max(1, Math.ceil(target / 30));
               const timer = setInterval(() => {
                 current += step;
                 if (current >= target) {
@@ -904,7 +1129,7 @@
                 } else {
                   counter.innerText = current;
                 }
-              }, 35);
+              }, 40);
             });
           }
         }
@@ -913,7 +1138,7 @@
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-    // 4. Interactive 3D Tilt Effect on Bento Cards
+    // 5. Interactive 3D Tilt Effect on Bento Cards
     document.querySelectorAll('.tilt-card').forEach((card) => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -931,7 +1156,7 @@
       });
     });
 
-    // 5. One-Click Email Copy Button
+    // 6. One-Click Email Copy Button
     function copyEmail(btn) {
       navigator.clipboard.writeText('kartik1260124@gmail.com');
       const label = document.getElementById('copyText');
