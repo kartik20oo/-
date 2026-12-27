@@ -1,1 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartik | Video Editor & Cinematographer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0d0d11;
+      color: #f3f4f6;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 1.5rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1f2029;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #38bdf8;
+    }
+
+    nav a {
+      color: #9ca3af;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    .hero {
+      max-width: 900px;
+      margin: 5rem auto;
+      padding: 0 8%;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      color: #9ca3af;
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #38bdf8;
+      color: #0d0d11;
+      padding: 0.8rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 4rem auto;
+      padding: 0 8%;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #38bdf8;
+      padding-left: 0.8rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #16171f;
+      border: 1px solid #242632;
+      padding: 1.5rem;
+      border-radius: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: #38bdf8;
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+
+    .card p {
+      color: #9ca3af;
+      font-size: 0.95rem;
+    }
+
+    .contact-box {
+      background: #16171f;
+      border: 1px solid #242632;
+      padding: 2.5rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #6b7280;
+      font-size: 0.85rem;
+      border-top: 1px solid #1f2029;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">KARTIK.</div>
+    <nav>
+      <a href="#skills">Skills</a>
+      <a href="#work">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <span class="badge">Student • Creator • Visual Storyteller</span>
+    <h1>Crafting Stories Through Editing & Cinematography</h1>
+    <p>
+      Hi, I'm Kartik. I'm a dedicated student passionate about filmmaking, color grading, smooth transitions, and turning raw footage into cinematic experiences.
+    </p>
+    <a href="#work" class="btn">View My Work</a>
+  </div>
+
+  <section id="skills">
+    <h2>What I Do</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🎬 Video Editing</h3>
+        <p>Fast-paced cuts, rhythm-synced edits, sound design, and storytelling for YouTube, reels, and short films.</p>
+      </div>
+      <div class="card">
+        <h3>📷 Cinematography</h3>
+        <p>Framing, lighting setups, camera movement, and capturing clean, expressive shots in any environment.</p>
+      </div>
+      <div class="card">
+        <h3>🎨 Color Grading</h3>
+        <p>Creating mood and atmosphere using balanced tones, LUTs, and cinematic color correction.</p>
+      </div>
+      <div class="card">
+        <h3>💻 Creative Tech</h3>
+        <p>Always learning new digital tools, motion graphics, and web skills to bring creative ideas online.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Featured Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Short Film: "Golden Hour"</h3>
+        <p>Directed, shot, and edited a 3-minute visual story focusing on natural lighting and ambient sound.</p>
+      </div>
+      <div class="card">
+        <h3>Travel & Street Montage</h3>
+        <p>High-energy speed-ramped edit capturing local culture, movement, and vibrant street scenes.</p>
+      </div>
+      <div class="card">
+        <h3>Creative Showreel</h3>
+        <p>A compilation of my best camera angles, transitions, and color-graded clips from this year.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box">
+      <h2>Let's Create Something Together</h2>
+      <p style="color: #9ca3af; margin: 1rem 0 1.5rem;">
+        Want to collaborate on a video, short film, or creative project? Reach out anytime!
+      </p>
+      <a href="mailto:your.email@example.com" class="btn">Email Me</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Kartik. Built and hosted for free on GitHub Pages.
+  </footer>
+
+</body>
+</html>
