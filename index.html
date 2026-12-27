@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kartik | Visual Storyteller, Filmmaker & Future Engineer</title>
+  <title>Kartik Chaudhary | Filmmaker, Visual Storyteller & Future Engineer</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #07080c;
-      --surface: #0f1118;
-      --surface-hover: #151823;
+      --bg: #050609;
+      --surface: rgba(15, 18, 27, 0.72);
+      --surface-solid: #0f121b;
       --border: rgba(255, 255, 255, 0.08);
+      --border-bright: rgba(56, 189, 248, 0.45);
       --accent: #38bdf8;
-      --accent-2: #ef4444;
+      --accent-purple: #818cf8;
+      --accent-crimson: #ef4444;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -34,30 +36,78 @@
 
     body {
       overflow-x: hidden;
-      line-height: 1.6;
+      line-height: 1.65;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
     }
 
-    /* Ambient Cinema Glow */
-    .ambient-glow {
+    /* Top Scroll Progress Bar */
+    .scroll-progress {
       position: fixed;
-      top: -15%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 450px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(239, 68, 68, 0.06) 45%, transparent 70%);
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-purple), var(--accent-crimson));
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Interactive Cursor Spotlight */
+    .cursor-glow {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.11) 0%, rgba(129, 140, 248, 0.05) 40%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Floating Ambient Cinema Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
       pointer-events: none;
       z-index: -1;
-      filter: blur(40px);
+      animation: floatOrb 14s ease-in-out infinite alternate;
     }
 
-    /* Navbar */
+    .orb-1 {
+      top: -10%;
+      left: 15%;
+      width: 420px;
+      height: 420px;
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .orb-2 {
+      bottom: 10%;
+      right: 10%;
+      width: 380px;
+      height: 380px;
+      background: rgba(239, 68, 68, 0.09);
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -35px) scale(1.12); }
+    }
+
+    /* Glassmorphic Navbar */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 8, 12, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(5, 6, 9, 0.78);
       border-bottom: 1px solid var(--border);
       padding: 1.1rem 8%;
       display: flex;
@@ -67,177 +117,258 @@
 
     .logo {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
       color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      text-decoration: none;
     }
 
     .logo span {
       color: var(--accent);
     }
 
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
     nav a {
       color: var(--muted);
       text-decoration: none;
-      margin-left: 1.8rem;
       font-size: 0.9rem;
       font-weight: 500;
+      position: relative;
       transition: color 0.25s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
     }
 
     nav a:hover {
       color: var(--text);
     }
 
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent) !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta::after { display: none; }
+    .nav-cta:hover {
+      background: var(--accent);
+      color: var(--bg) !important;
+    }
+
     /* Hero Section */
     .hero {
-      max-width: 1050px;
-      margin: 5.5rem auto 4rem;
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 5rem auto 4rem;
       padding: 0 8%;
       text-align: center;
     }
 
-    .pill {
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 1rem;
+      gap: 0.55rem;
+      padding: 0.42rem 1.1rem;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--accent);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
       font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      margin-bottom: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 1.6rem;
+      animation: fadeDown 0.8s ease forwards;
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
       background: #22c55e;
       border-radius: 50%;
-      box-shadow: 0 0 8px #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
     }
 
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.4rem, 6vw, 4.3rem);
+      font-size: clamp(2.5rem, 6.2vw, 4.6rem);
       font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
       margin-bottom: 1.4rem;
+      animation: fadeUp 0.9s ease forwards;
     }
 
-    .gradient-text {
-      background: linear-gradient(120deg, #ffffff 20%, #38bdf8 65%, #818cf8 100%);
+    .shimmer-text {
+      background: linear-gradient(110deg, #ffffff 15%, #38bdf8 45%, #818cf8 65%, #ffffff 85%);
+      background-size: 220% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: textShimmer 5s linear infinite;
     }
 
-    .hero p {
+    @keyframes textShimmer {
+      to { background-position: 220% center; }
+    }
+
+    .hero-sub {
       color: var(--muted);
       font-size: 1.12rem;
-      max-width: 720px;
-      margin: 0 auto 2.3rem;
+      max-width: 730px;
+      margin: 0 auto 2.4rem;
+      animation: fadeUp 1.05s ease forwards;
     }
 
-    .hero-buttons {
+    .hero-actions {
       display: flex;
       gap: 1rem;
       justify-content: center;
       flex-wrap: wrap;
+      animation: fadeUp 1.2s ease forwards;
     }
 
     .btn-primary {
-      background: var(--text);
-      color: var(--bg);
-      padding: 0.85rem 1.9rem;
+      background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+      color: #050609;
+      padding: 0.9rem 2rem;
       border-radius: 10px;
       font-weight: 600;
       font-size: 0.95rem;
       text-decoration: none;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
     }
 
     .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.25);
     }
 
     .btn-secondary {
       background: var(--surface);
+      backdrop-filter: blur(10px);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 0.85rem 1.9rem;
+      padding: 0.9rem 2rem;
       border-radius: 10px;
       font-weight: 500;
       font-size: 0.95rem;
       text-decoration: none;
-      transition: border-color 0.25s ease, transform 0.25s ease;
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
     }
 
     .btn-secondary:hover {
       border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
       transform: translateY(-3px);
     }
 
-    /* Animated Marquee Ticker */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Infinite Dual-Layer Marquee */
     .marquee {
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      background: rgba(15, 17, 24, 0.6);
-      padding: 1rem 0;
+      background: rgba(15, 18, 27, 0.55);
+      backdrop-filter: blur(8px);
+      padding: 1.05rem 0;
       overflow: hidden;
       white-space: nowrap;
-      margin: 3rem 0;
+      margin: 3.5rem 0;
+      position: relative;
+      z-index: 1;
     }
 
     .marquee-track {
       display: inline-block;
-      animation: scrollText 24s linear infinite;
+      animation: marqueeSlide 26s linear infinite;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--muted);
     }
 
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
     .marquee-track span {
-      margin: 0 1.5rem;
+      margin: 0 1.4rem;
       color: var(--accent);
     }
 
-    @keyframes scrollText {
+    @keyframes marqueeSlide {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    /* Stats Strip */
+    /* Animated Metrics Strip */
     .stats {
-      max-width: 1050px;
-      margin: 0 auto 5rem;
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto 5.5rem;
       padding: 0 8%;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.3rem;
     }
 
     .stat-card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem;
+      border-radius: 16px;
+      padding: 1.6rem;
       text-align: center;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-bright);
     }
 
     .stat-num {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
+      font-size: 2.2rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -249,154 +380,259 @@
     .stat-label {
       font-size: 0.85rem;
       color: var(--muted);
-      margin-top: 0.25rem;
+      margin-top: 0.3rem;
     }
 
-    /* Sections */
+    /* Main Content Sections */
     section {
-      max-width: 1050px;
-      margin: 5rem auto;
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 6rem auto;
       padding: 0 8%;
     }
 
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
     .section-tag {
+      display: inline-block;
       color: var(--accent);
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 1.5px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
       text-transform: uppercase;
       margin-bottom: 0.5rem;
     }
 
     h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-      margin-bottom: 2.2rem;
+      font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
-    /* Spotlight Featured Card */
-    .featured-box {
-      background: linear-gradient(145deg, #131622 0%, #0b0d13 100%);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 18px;
-      padding: 2.2rem;
+    /* Spotlight Viral Case Study */
+    .spotlight {
+      background: linear-gradient(145deg, rgba(22, 18, 28, 0.9), rgba(11, 13, 20, 0.95));
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      border-radius: 20px;
+      padding: 2.5rem;
       margin-bottom: 2rem;
       position: relative;
       overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
 
-    .featured-badge {
-      display: inline-block;
+    .spotlight:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(239, 68, 68, 0.12);
+    }
+
+    .viral-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
       font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.3rem 0.8rem;
-      border-radius: 6px;
-      margin-bottom: 1rem;
+      font-weight: 700;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.1rem;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
 
-    .featured-box h3 {
+    .spotlight h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.6rem;
-      margin-bottom: 0.8rem;
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      margin-bottom: 0.85rem;
     }
 
-    .featured-box p {
+    .spotlight p {
       color: var(--muted);
-      max-width: 760px;
-      margin-bottom: 1.2rem;
+      max-width: 780px;
+      margin-bottom: 1.5rem;
+      font-size: 1.02rem;
     }
 
-    .tags {
+    .chip-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.6rem;
     }
 
-    .tag {
+    .chip {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
-      padding: 0.3rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
     }
 
-    /* Bento Grid */
-    .grid {
+    /* Interactive 3D-Tilt Bento Grid */
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1.5rem;
     }
 
-    .card {
+    .bento-card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.8rem;
-      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+      border-radius: 18px;
+      padding: 2rem;
+      transition: transform 0.25s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
     }
 
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(56, 189, 248, 0.45);
-      background: var(--surface-hover);
+    .bento-card:hover {
+      border-color: var(--border-bright);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 
-    .card-icon {
-      font-size: 1.7rem;
-      margin-bottom: 1rem;
-      display: inline-block;
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
     }
 
-    .card h3 {
+    .bento-card h3 {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 1.25rem;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.65rem;
     }
 
-    .card p {
+    .bento-card p {
       color: var(--muted);
       font-size: 0.94rem;
     }
 
-    /* Contact Section */
-    .cta-panel {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(15, 17, 24, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 20px;
-      padding: 3.2rem 2rem;
-      text-align: center;
+    /* Profile & Direct Contact Layout */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2.8rem;
     }
 
-    .cta-panel h2 {
-      margin-bottom: 0.8rem;
+    .profile-details h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.65rem;
+      margin-bottom: 0.7rem;
     }
 
-    .cta-panel p {
+    .profile-details p {
       color: var(--muted);
-      max-width: 580px;
-      margin: 0 auto 2rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1.1rem;
+      border-radius: 12px;
+    }
+
+    .info-icon {
+      font-size: 1.2rem;
+    }
+
+    .info-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .info-value {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .action-cards {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.15rem 1.4rem;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .contact-btn:hover {
+      transform: translateX(6px);
+    }
+
+    .btn-email {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #050609;
+    }
+
+    .btn-call {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-copy {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #86efac;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
     }
 
     footer {
+      position: relative;
+      z-index: 1;
       text-align: center;
       padding: 2.5rem 8%;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
     }
 
-    /* Scroll Reveal Animation */
+    /* Scroll Reveal Animations */
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      transform: translateY(32px);
+      transition: opacity 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .reveal.visible {
@@ -404,60 +640,72 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 640px) {
-      nav { display: none; }
-      .hero { margin-top: 3.5rem; }
+    @media (max-width: 820px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+        padding: 1.8rem;
+      }
+      nav a:not(.nav-cta) { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <div class="ambient-glow"></div>
+  <div class="scroll-progress" id="progressBar"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
 
   <header>
-    <div class="logo">KARTIK<span>.</span></div>
+    <a href="#" class="logo">KARTIK<span>.</span>CHAUDHARY</a>
     <nav>
-      <a href="#viral">Featured</a>
-      <a href="#craft">Skills & Tech</a>
-      <a href="#vision">Vision</a>
-      <a href="#contact">Contact</a>
+      <a href="#work">Featured Work</a>
+      <a href="#skills">Tech & Academics</a>
+      <a href="#about">Profile</a>
+      <a href="#contact" class="nav-cta">Hire / Contact</a>
     </nav>
   </header>
 
   <main>
-    <div class="hero reveal">
-      <div class="pill"><span class="dot"></span> 15 y/o Creator • Filmmaker • Aspiring CS & Mechanical Engineer</div>
-      <h1>Directing <span class="gradient-text">Stories on Screen</span> & Building Future Tech.</h1>
-      <p>
-        I'm Kartik—a high-achieving student blending cinematic video editing, camera direction, and music video concepts with coding, ethical hacking curiosity, and engineering ambition.
+    <!-- Hero -->
+    <div class="hero">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        15 y/o Creator & Student • Kapilvastu, Nepal
+      </div>
+      <h1>
+        Crafting <span class="shimmer-text">Cinematic Stories</span> & Engineering the Future.
+      </h1>
+      <p class="hero-sub">
+        Hi, I'm <strong>Kartik Chaudhary</strong>—a 15-year-old filmmaker, video editor, and top-performing student from Kapilvastu, Nepal, blending thriller-style visual storytelling with coding, cybersecurity curiosity, and future CS/Mechanical engineering ambitions.
       </p>
-      <div class="hero-buttons">
-        <a href="#viral" class="btn-primary">Explore My Work</a>
-        <a href="#contact" class="btn-secondary">Collaborate With Me</a>
+      <div class="hero-actions">
+        <a href="#work" class="btn-primary">Explore My Work</a>
+        <a href="#contact" class="btn-secondary">Get In Touch</a>
       </div>
     </div>
 
-    <!-- Animated Marquee -->
+    <!-- Infinite Ticker -->
     <div class="marquee">
       <div class="marquee-track">
-        Storytelling Edits <span>✦</span> 70K+ Viral Reach <span>✦</span> Cinematography & Camera Ops <span>✦</span> Music Video Concepts <span>✦</span> Coding & Ethical Hacking <span>✦</span> Academic Excellence <span>✦</span> Future CS & Mechanical Engineer <span>✦</span>
-        Storytelling Edits <span>✦</span> 70K+ Viral Reach <span>✦</span> Cinematography & Camera Ops <span>✦</span> Music Video Concepts <span>✦</span> Coding & Ethical Hacking <span>✦</span> Academic Excellence <span>✦</span> Future CS & Mechanical Engineer <span>✦</span>
+        Kartik Chaudhary <span>✦</span> 70K+ Viral Stranger Things Edit <span>✦</span> Cinematography & Camera Ops <span>✦</span> Official Music Video Concepts <span>✦</span> Coding & Ethical Hacking <span>✦</span> Academic Excellence <span>✦</span> Kapilvastu, Nepal <span>✦</span>
+        Kartik Chaudhary <span>✦</span> 70K+ Viral Stranger Things Edit <span>✦</span> Cinematography & Camera Ops <span>✦</span> Official Music Video Concepts <span>✦</span> Coding & Ethical Hacking <span>✦</span> Academic Excellence <span>✦</span> Kapilvastu, Nepal <span>✦</span>
       </div>
     </div>
 
-    <!-- Key Highlights -->
+    <!-- Animated Counters -->
     <div class="stats reveal">
       <div class="stat-card">
-        <div class="stat-num">70K<span>+</span></div>
+        <div class="stat-num"><span class="counter" data-target="70">0</span>K<span>+</span></div>
         <div class="stat-label">Views on Viral Stranger Things Edit</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num">Multi<span>-</span>Channel</div>
-        <div class="stat-label">Creator & Digital Storyteller</div>
+        <div class="stat-num"><span class="counter" data-target="15">0</span></div>
+        <div class="stat-label">Years Old • Young Creator & Coder</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num">Top</div>
-        <div class="stat-label">Academic Performer & STEM Learner</div>
+        <div class="stat-num">Multi<span>-</span>Ch</div>
+        <div class="stat-label">YouTube & Content Channels</div>
       </div>
       <div class="stat-card">
         <div class="stat-num">CS / Mech</div>
@@ -465,116 +713,233 @@
       </div>
     </div>
 
-    <!-- Featured Viral Work -->
-    <section id="viral" class="reveal">
-      <div class="section-tag">Breakout Storytelling</div>
-      <h2>Featured Creative Work</h2>
+    <!-- Featured Creative Work -->
+    <section id="work" class="reveal">
+      <div class="section-header">
+        <span class="section-tag">Cinema & Editing</span>
+        <h2>Visual Storytelling Portfolio</h2>
+      </div>
 
-      <div class="featured-box">
-        <span class="featured-badge">🔥 Viral Highlight • 70K+ Views</span>
-        <h3>Stranger Things — Narrative & Atmospheric Edit</h3>
+      <div class="spotlight">
+        <span class="viral-badge">🔥 Viral Achievement • 70,000+ Views</span>
+        <h3>Stranger Things — Narrative & Thriller Edit</h3>
         <p>
-          Produced on my dedicated editing channel, this edit crossed 70,000+ views by focusing on emotional pacing, tension-building sound design, and narrative flow rather than just flashy transitions. It proved how strong storytelling turns a short edit into something unforgettable.
+          Created on my dedicated editing channel, this project broke past 70K+ views by putting emotional storytelling and suspense at the center of every cut. Rather than relying on random effects, I focused on pacing, tension-building audio design, and narrative flow that hooked viewers from the first second.
         </p>
-        <div class="tags">
-          <span class="tag">Story-Driven Pacing</span>
-          <span class="tag">Sound Design</span>
-          <span class="tag">Color & Atmosphere</span>
-          <span class="tag">Audience Retention</span>
+        <div class="chip-row">
+          <span class="chip">Storytelling Pacing</span>
+          <span class="chip">Suspense & Sound Design</span>
+          <span class="chip">Cinematic Color Grading</span>
+          <span class="chip">High Audience Retention</span>
         </div>
       </div>
 
-      <div class="grid">
-        <div class="card">
-          <span class="card-icon">🎬</span>
+      <div class="bento-grid">
+        <div class="bento-card tilt-card">
+          <div class="icon-box">🎬</div>
           <h3>Music Video Direction & Concepts</h3>
           <p>
-            I love visualizing official music videos from scratch—designing thriller-inspired storylines, dramatic camera angles, and unique visual twists that match every beat of a track.
+            I love conceptualizing official-style music videos from scratch—building thriller-inspired plots, dramatic camera movements, and fresh visual ideas synced to every beat.
           </p>
         </div>
-        <div class="card">
-          <span class="card-icon">🎥</span>
+        <div class="bento-card tilt-card">
+          <div class="icon-box">🎥</div>
           <h3>Camera Operation & Photography</h3>
           <p>
-            Hands-on framing, movement, and lighting control for both photo and video shoots—capturing sharp, cinematic compositions that tell a story in a single frame.
+            Hands-on camera handling, framing, lighting control, and shot composition for both photography and video production—turning everyday scenes into cinema.
           </p>
         </div>
-        <div class="card">
-          <span class="card-icon">📺</span>
-          <h3>Multi-Channel Content Creation</h3>
+        <div class="bento-card tilt-card">
+          <div class="icon-box">📺</div>
+          <h3>Multi-Channel Creator</h3>
           <p>
-            Running and experimenting across multiple channels to master thumbnails, hooks, editing styles, and audience psychology from the ground up.
+            Managing and growing multiple content channels from the ground up—experimenting with hooks, storytelling formats, and editing workflows.
           </p>
         </div>
       </div>
     </section>
 
     <!-- Tech, Hacking & Academics -->
-    <section id="craft" class="reveal">
-      <div class="section-tag">Beyond the Camera</div>
-      <h2>Code, Security & Academics</h2>
+    <section id="skills" class="reveal">
+      <div class="section-header">
+        <span class="section-tag">Engineering & Mind</span>
+        <h2>Code, Cybersecurity & Academics</h2>
+      </div>
 
-      <div class="grid">
-        <div class="card">
-          <span class="card-icon">💻</span>
+      <div class="bento-grid">
+        <div class="bento-card tilt-card">
+          <div class="icon-box">💻</div>
           <h3>Coding & Web Development</h3>
           <p>
-            Building real projects on the web—from clean HTML/CSS interfaces to interactive tools—laying the foundation for a future in Computer Science.
+            Passionate about programming and building live web projects—laying strong technical groundwork toward a future in Computer Science.
           </p>
         </div>
-        <div class="card">
-          <span class="card-icon">🛡️</span>
-          <h3>Ethical Hacking & Cybersecurity</h3>
+        <div class="bento-card tilt-card">
+          <div class="icon-box">🛡️</div>
+          <h3>Ethical Hacking & Security Learning</h3>
           <p>
-            Exploring how networks, systems, and digital security work under the hood—learning ethical hacking concepts to understand how technology is protected.
+            Actively learning how computer systems, networks, and cybersecurity work under the hood—exploring ethical hacking with a problem-solver's mindset.
           </p>
         </div>
-        <div class="card">
-          <span class="card-icon">⚙️</span>
+        <div class="bento-card tilt-card">
+          <div class="icon-box">⚙️</div>
           <h3>CS & Mechanical Engineering Goal</h3>
           <p>
-            Driven by curiosity for both software intelligence and real-world machines, aiming to pursue Computer Science or Mechanical Engineering.
+            Driven by curiosity for both intelligent software and real-world mechanical systems, aiming to pursue Computer Science or Mechanical Engineering.
           </p>
         </div>
-        <div class="card">
-          <span class="card-icon">🎓</span>
-          <h3>Strong Academic Discipline</h3>
+        <div class="bento-card tilt-card">
+          <div class="icon-box">🏆</div>
+          <h3>Strong Academic Excellence</h3>
           <p>
-            Balancing creative filmmaking and tech experiments while maintaining top academic performance—bringing focus, problem-solving, and consistency to every project.
+            Maintaining top academic performance alongside filmmaking and tech projects—proving discipline, fast learning, and consistency in everything I take on.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Contact CTA -->
-    <section id="contact" class="reveal">
-      <div class="cta-panel">
-        <div class="section-tag">Let's Connect</div>
-        <h2>Got a Video, Concept, or Project Idea?</h2>
-        <p>
-          Whether you want to collaborate on a cinematic edit, brainstorm a music video concept, or talk tech and coding, my inbox is always open.
-        </p>
-        <a href="mailto:your.email@example.com" class="btn-primary">Send Me an Email</a>
+    <!-- About & Contact Card -->
+    <section id="about" class="reveal">
+      <div class="section-header">
+        <span class="section-tag">Identity & Direct Contact</span>
+        <h2>Let's Build or Create Together</h2>
+      </div>
+
+      <div class="contact-wrapper" id="contact">
+        <div class="profile-details">
+          <h3>Kartik Chaudhary</h3>
+          <p>
+            Available for video editing projects, music video concepts, camera collaborations, and creative tech ideas. Reach out directly via email or phone anytime.
+          </p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <span class="info-icon">📍</span>
+              <div>
+                <div class="info-label">Location</div>
+                <div class="info-value">Kapilvastu, Nepal</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">🎂</span>
+              <div>
+                <div class="info-label">Age & Track</div>
+                <div class="info-value">15 Years Old • Future CS / Mechanical Engineer</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">📞</span>
+              <div>
+                <div class="info-label">Phone / WhatsApp</div>
+                <div class="info-value">+977 9705048115</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">✉️</span>
+              <div>
+                <div class="info-label">Email Address</div>
+                <div class="info-value">kartik1260124@gmail.com</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-cards">
+          <a href="mailto:kartik1260124@gmail.com" class="contact-btn btn-email">
+            <span>✉️ Email Kartik Directly</span>
+            <span>→</span>
+          </a>
+          <a href="tel:+9779705048115" class="contact-btn btn-call">
+            <span>📞 Call +977 9705048115</span>
+            <span>→</span>
+          </a>
+          <button class="contact-btn btn-copy" onclick="copyEmail(this)">
+            <span id="copyText">📋 Copy Email Address</span>
+            <span>Click to copy</span>
+          </button>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    © 2026 Kartik. Designed with code, curiosity & cinema.
+    © 2026 Kartik Chaudhary • Kapilvastu, Nepal. Crafted with Cinema, Code & Curiosity.
   </footer>
 
-  <!-- Smooth Scroll Reveal Script -->
   <script>
+    // 1. Top Reading Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = (scrollTop / scrollHeight) * 100;
+      document.getElementById('progressBar').style.width = progress + '%';
+    });
+
+    // 2. Smooth Mouse Spotlight Glow
+    const cursorGlow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+    });
+
+    // 3. Scroll Reveal Observer + Animated Number Counters
+    let countersStarted = false;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
+
+          // Trigger number count-up when stats section appears
+          if (entry.target.classList.contains('stats') && !countersStarted) {
+            countersStarted = true;
+            document.querySelectorAll('.counter').forEach((counter) => {
+              const target = +counter.getAttribute('data-target');
+              let current = 0;
+              const step = Math.max(1, Math.ceil(target / 35));
+              const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                  counter.innerText = target;
+                  clearInterval(timer);
+                } else {
+                  counter.innerText = current;
+                }
+              }, 35);
+            });
+          }
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.14 });
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // 4. Interactive 3D Tilt Effect on Bento Cards
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -5;
+        const rotateY = ((x - centerX) / centerX) * 5;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    // 5. One-Click Email Copy Button
+    function copyEmail(btn) {
+      navigator.clipboard.writeText('kartik1260124@gmail.com');
+      const label = document.getElementById('copyText');
+      label.innerText = '✅ Copied: kartik1260124@gmail.com';
+      setTimeout(() => {
+        label.innerText = '📋 Copy Email Address';
+      }, 2500);
+    }
   </script>
 </body>
 </html>
-
