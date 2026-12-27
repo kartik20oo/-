@@ -11,7 +11,6 @@
     :root {
       --bg: #050609;
       --surface: rgba(14, 17, 26, 0.78);
-      --surface-elevated: rgba(20, 24, 36, 0.9);
       --border: rgba(255, 255, 255, 0.08);
       --border-bright: rgba(56, 189, 248, 0.45);
       --accent: #38bdf8;
@@ -300,172 +299,73 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Interactive Director's Viewfinder Deck (Replaces Typewriter) */
-    .viewfinder-wrap {
-      max-width: 960px;
-      margin: 2.5rem auto 4.5rem;
-      padding: 0 8%;
+    /* Smooth Dual-Row Sliding Banner (Non-interactive, Pure Smooth Motion) */
+    .slider-section {
       position: relative;
       z-index: 1;
-      animation: fadeUp 1.3s ease forwards;
-    }
-
-    .viewfinder {
-      position: relative;
-      background: linear-gradient(160deg, rgba(16, 20, 32, 0.88), rgba(8, 10, 16, 0.94));
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 20px;
-      padding: 1.8rem 2.2rem;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-    }
-
-    /* Camera Corner Reticles */
-    .reticle {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: rgba(56, 189, 248, 0.55);
-      border-style: solid;
-      pointer-events: none;
-    }
-    .reticle.tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
-    .reticle.tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
-    .reticle.bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; }
-    .reticle.br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
-
-    .vf-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+      margin: 3.5rem 0 4.5rem;
+      padding: 1.4rem 0;
+      border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
-      margin-bottom: 1.4rem;
-    }
-
-    .vf-tabs {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .vf-tab {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      padding: 0.45rem 1rem;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .vf-tab:hover {
-      color: var(--text);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .vf-tab.active {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .vf-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .rec-indicator {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-crimson);
-      animation: recPulse 1.4s infinite;
-    }
-
-    @keyframes recPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
-    }
-
-    .vf-stage {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 1.8rem;
-      align-items: center;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .vf-stage.switching {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-
-    .vf-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 0.4rem;
-    }
-
-    .vf-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      color: var(--text);
-    }
-
-    .vf-desc {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    /* Animated Skill Bars inside Viewfinder */
-    .vf-bars {
-      display: grid;
-      gap: 0.85rem;
-    }
-
-    .bar-row {
-      display: grid;
-      gap: 0.35rem;
-    }
-
-    .bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: #cbd5e1;
-    }
-
-    .bar-track {
-      height: 6px;
-      background: rgba(255, 255, 255, 0.07);
-      border-radius: 999px;
+      background: rgba(12, 15, 24, 0.6);
+      backdrop-filter: blur(12px);
       overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
     }
 
-    .bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-purple));
+    .slide-track {
+      display: flex;
+      width: max-content;
+      gap: 1rem;
+    }
+
+    .slide-left {
+      animation: slideLeft 34s linear infinite;
+    }
+
+    .slide-right {
+      animation: slideRight 38s linear infinite;
+    }
+
+    .slide-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 1.25rem;
       border-radius: 999px;
-      transition: width 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .slide-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .slide-dot.purple {
+      background: var(--accent-purple);
+    }
+
+    @keyframes slideLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes slideRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
     }
 
     /* Animated Metrics Strip */
@@ -702,7 +602,7 @@
       color: var(--muted);
     }
 
-    /* Refined Executive Identity & Contact Section (No Emojis) */
+    /* Refined Executive Identity & Contact Section */
     .contact-wrapper {
       display: grid;
       grid-template-columns: 1.25fr 0.95fr;
@@ -910,9 +810,6 @@
     }
 
     @media (max-width: 860px) {
-      .vf-stage {
-        grid-template-columns: 1fr;
-      }
       .contact-wrapper {
         grid-template-columns: 1fr;
         padding: 1.8rem;
@@ -960,49 +857,38 @@
       </div>
     </div>
 
-    <!-- Interactive Director's Viewfinder Switcher (Replaces Typewriter) -->
-    <div class="viewfinder-wrap">
-      <div class="viewfinder">
-        <span class="reticle tl"></span>
-        <span class="reticle tr"></span>
-        <span class="reticle bl"></span>
-        <span class="reticle br"></span>
+    <!-- Smooth Dual-Row Sliding Showcase (Automatic, Non-Interactive) -->
+    <div class="slider-section" aria-hidden="true">
+      <div class="slide-track slide-left">
+        <div class="slide-pill"><span class="slide-dot"></span>2 Lakh+ Organic Channel Views</div>
+        <div class="slide-pill"><span class="slide-dot"></span>70K+ Viral Stranger Things Edit</div>
+        <div class="slide-pill"><span class="slide-dot"></span>Official Music Video Concepts</div>
+        <div class="slide-pill"><span class="slide-dot"></span>Cinematography & Camera Operation</div>
+        <div class="slide-pill"><span class="slide-dot"></span>Thriller & Narrative Storytelling</div>
+        <div class="slide-pill"><span class="slide-dot"></span>Cinematic Color Grading & SFX</div>
+        <!-- Duplicated seamlessly for infinite loop -->
+        <div class="slide-pill"><span class="slide-dot"></span>2 Lakh+ Organic Channel Views</div>
+        <div class="slide-pill"><span class="slide-dot"></span>70K+ Viral Stranger Things Edit</div>
+        <div class="slide-pill"><span class="slide-dot"></span>Official Music Video Concepts</div>
+        <div class="slide-pill"><span class="slide-dot"></span>Cinematography & Camera Operation</div>
+        <div class="slide-pill"><span class="slide-dot"></span>Thriller & Narrative Storytelling</div>
+        <div class="slide-pill"><span class="slide-dot"></span>Cinematic Color Grading & SFX</div>
+      </div>
 
-        <div class="vf-header">
-          <div class="vf-tabs">
-            <button class="vf-tab active" onclick="switchMode(0, this)">01. Cinema & Direction</button>
-            <button class="vf-tab" onclick="switchMode(1, this)">02. Viral Storytelling</button>
-            <button class="vf-tab" onclick="switchMode(2, this)">03. Code & Engineering</button>
-          </div>
-          <div class="vf-meta">
-            <span class="rec-indicator"></span>
-            <span>4K // 60FPS // KAPILVASTU, NP</span>
-          </div>
-        </div>
-
-        <div class="vf-stage" id="vfStage">
-          <div>
-            <div class="vf-eyebrow" id="vfEyebrow">VISUAL DIRECTION & CAMERA OPS</div>
-            <div class="vf-title" id="vfTitle">Official Music Video Concepts & Cinematography</div>
-            <p class="vf-desc" id="vfDesc">
-              Designing suspense-driven storylines, dynamic camera framing, and atmospheric lighting for music videos, photography, and short-form cinema.
-            </p>
-          </div>
-          <div class="vf-bars" id="vfBars">
-            <div class="bar-row">
-              <div class="bar-label"><span>Storytelling & Pacing</span><span>96%</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width: 96%;"></div></div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-label"><span>Camera Framing & Lighting</span><span>92%</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-label"><span>Color Grading & Sound Design</span><span>94%</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width: 94%;"></div></div>
-            </div>
-          </div>
-        </div>
+      <div class="slide-track slide-right">
+        <div class="slide-pill"><span class="slide-dot purple"></span>Coding & Web Development</div>
+        <div class="slide-pill"><span class="slide-dot purple"></span>Ethical Hacking & Cybersecurity</div>
+        <div class="slide-pill"><span class="slide-dot purple"></span>Future CS & Mechanical Engineer</div>
+        <div class="slide-pill"><span class="slide-dot purple"></span>Academic Excellence</div>
+        <div class="slide-pill"><span class="slide-dot purple"></span>Multi-Channel Content Creator</div>
+        <div class="slide-pill"><span class="slide-dot purple"></span>Kapilvastu, Nepal</div>
+        <!-- Duplicated seamlessly for infinite loop -->
+        <div class="slide-pill"><span class="slide-dot purple"></span>Coding & Web Development</div>
+        <div class="slide-pill"><span class="slide-dot purple"></span>Ethical Hacking & Cybersecurity</div>
+        <div class="slide-pill"><span class="slide-dot purple"></span>Future CS & Mechanical Engineer</div>
+        <div class="slide-pill"><span class="slide-dot purple"></span>Academic Excellence</div>
+        <div class="slide-pill"><span class="slide-dot purple"></span>Multi-Channel Content Creator</div>
+        <div class="slide-pill"><span class="slide-dot purple"></span>Kapilvastu, Nepal</div>
       </div>
     </div>
 
@@ -1273,76 +1159,7 @@
       cursorGlow.style.top = e.clientY + 'px';
     });
 
-    // 3. Interactive Viewfinder Tab Switcher (Replaces Typewriter)
-    const vfData = [
-      {
-        eyebrow: "VISUAL DIRECTION & CAMERA OPS",
-        title: "Official Music Video Concepts & Cinematography",
-        desc: "Designing suspense-driven storylines, dynamic camera framing, and atmospheric lighting for music videos, photography, and short-form cinema.",
-        bars: [
-          { label: "Storytelling & Pacing", pct: "96%" },
-          { label: "Camera Framing & Lighting", pct: "92%" },
-          { label: "Color Grading & Sound Design", pct: "94%" }
-        ]
-      },
-      {
-        eyebrow: "ORGANIC REACH & RETENTION",
-        title: "2 Lakh+ Total Views & 70K+ Viral Stranger Things Edit",
-        desc: "Building multi-channel audiences through emotional narrative cuts, suspenseful audio design, and high-retention pacing rather than generic effects.",
-        bars: [
-          { label: "Narrative Retention Hook", pct: "97%" },
-          { label: "Audio & Beat Synchronization", pct: "95%" },
-          { label: "Multi-Channel Growth Strategy", pct: "90%" }
-        ]
-      },
-      {
-        eyebrow: "FUTURE CS / MECHANICAL ENGINEER",
-        title: "Coding, Cybersecurity Curiosity & Academic Discipline",
-        desc: "Combining strong academic excellence with hands-on web development and ethical hacking exploration to bridge creative media and engineering.",
-        bars: [
-          { label: "Academic & Analytical Focus", pct: "96%" },
-          { label: "Web & Programming Foundations", pct: "88%" },
-          { label: "Cybersecurity & Systems Learning", pct: "85%" }
-        ]
-      }
-    ];
-
-    let activeTab = 0;
-    let autoCycle = setInterval(() => {
-      const next = (activeTab + 1) % vfData.length;
-      const tabs = document.querySelectorAll('.vf-tab');
-      switchMode(next, tabs[next], true);
-    }, 5500);
-
-    function switchMode(index, btn, isAuto = false) {
-      if (!isAuto) clearInterval(autoCycle);
-      activeTab = index;
-
-      document.querySelectorAll('.vf-tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-
-      const stage = document.getElementById('vfStage');
-      stage.classList.add('switching');
-
-      setTimeout(() => {
-        const item = vfData[index];
-        document.getElementById('vfEyebrow').textContent = item.eyebrow;
-        document.getElementById('vfTitle').textContent = item.title;
-        document.getElementById('vfDesc').textContent = item.desc;
-
-        const barsHTML = item.bars.map(b => `
-          <div class="bar-row">
-            <div class="bar-label"><span>${b.label}</span><span>${b.pct}</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width: ${b.pct};"></div></div>
-          </div>
-        `).join('');
-        document.getElementById('vfBars').innerHTML = barsHTML;
-
-        stage.classList.remove('switching');
-      }, 220);
-    }
-
-    // 4. Scroll Reveal Observer + Animated Number Counters
+    // 3. Scroll Reveal Observer + Animated Number Counters
     let countersStarted = false;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -1372,7 +1189,7 @@
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-    // 5. Interactive 3D Tilt Effect on Bento Cards
+    // 4. Interactive 3D Tilt Effect on Bento Cards
     document.querySelectorAll('.tilt-card').forEach((card) => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -1390,7 +1207,7 @@
       });
     });
 
-    // 6. One-Click Email Copy Button
+    // 5. One-Click Email Copy Button
     function copyEmail() {
       navigator.clipboard.writeText('kartik1260124@gmail.com');
       const label = document.getElementById('copyText');
